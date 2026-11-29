@@ -1,4 +1,4 @@
-import { signIn, signUp } from './auth.service.js';
+import { signIn, signUp, sendResetLink, setNewPassword } from './auth.service.js';
 
 /** Panel kiri halaman login (dipertahankan dari prototipe). */
 const LEFT_PANEL = () =>
@@ -27,7 +27,9 @@ const LEFT_PANEL = () =>
     .join('')}</ul></div><div class="lb">© 2026 KasKita</div></div>`;
 
 const FORM = {
-  masuk: `<label>Email<input id="a_e" type="email" autocomplete="username"></label><label>Password<input id="a_p" type="password" autocomplete="current-password"></label><button class="btn p" style="width:100%" onclick="loginB()">Masuk sebagai Bendahara</button>`,
+  masuk: `<label>Email<input id="a_e" type="email" autocomplete="username"></label><label>Password<input id="a_p" type="password" autocomplete="current-password"></label><button class="btn p" style="width:100%" onclick="loginB()">Masuk sebagai Bendahara</button><p class="mu" style="text-align:center;margin-top:10px"><a href="#" onclick="S.tab='lupa';app();return false">Lupa password?</a></p>`,
+  lupa: `<p class="mu">Masukkan email akun Bendahara. Kami kirim link untuk membuat password baru.</p><label>Email<input id="a_e" type="email" autocomplete="username"></label><button class="btn p" style="width:100%" onclick="forgotB()">Kirim link reset</button><p class="mu" style="text-align:center;margin-top:10px"><a href="#" onclick="S.tab='masuk';app();return false">Kembali ke login</a></p>`,
+  reset: `<p class="mu">Buat password baru untuk akun Anda.</p><label>Password baru (minimal 6 karakter)<input id="a_p" type="password" autocomplete="new-password"></label><label>Ulangi password baru<input id="a_p2" type="password" autocomplete="new-password"></label><button class="btn p" style="width:100%" onclick="resetB()">Simpan password baru</button>`,
   daftar: `<label>Nama lengkap<input id="a_n"></label><label>Email<input id="a_e" type="email" autocomplete="username"></label><label>Password (minimal 6 karakter)<input id="a_p" type="password" autocomplete="new-password"></label><button class="btn p" style="width:100%" onclick="regB()">Daftar sebagai Bendahara</button>`,
   ang: `<p class="mu">Login Anggota (nama, NIM, dan kode organisasi) sedang disiapkan. Sementara ini, minta Bendahara menampilkan laporan transparansi.</p>`,
 };
@@ -39,12 +41,15 @@ function auth() {
     ['daftar', 'Daftar Bendahara'],
     ['ang', 'Anggota'],
   ];
+  const seg =
+    t === 'reset' || t === 'lupa'
+      ? ''
+      : `<div class="seg">${tabs
+          .map((a) => `<button class="${t === a[0] ? 'on' : ''}" onclick="S.tab='${a[0]}';app()">${a[1]}</button>`)
+          .join('')}</div>`;
+  const sub = t === 'reset' ? 'Atur ulang password' : t === 'lupa' ? 'Lupa password' : 'Selamat datang';
   $('#root').innerHTML =
-    `<div class="login">${LEFT_PANEL()}<div class="lf"><div class="box"><h3>Selamat datang</h3><p class="mu lsub">Pilih cara masuk sesuai peran Anda.</p><div class="seg">${tabs
-      .map(
-        (a) => `<button class="${t === a[0] ? 'on' : ''}" onclick="S.tab='${a[0]}';app()">${a[1]}</button>`,
-      )
-      .join('')}</div><div class="fm">${FORM[t]}</div></div></div></div>`;
+    `<div class="login">${LEFT_PANEL()}<div class="lf"><div class="box"><h3>${sub}</h3>${t === 'masuk' || t === 'daftar' || t === 'ang' ? '<p class="mu lsub">Pilih cara masuk sesuai peran Anda.</p>' : ''}${seg}<div class="fm">${FORM[t]}</div></div></div></div>`;
 }
 
 const busy = (on) => document.querySelectorAll('.fm .btn.p').forEach((b) => (b.disabled = on));
@@ -80,4 +85,33 @@ async function regB() {
   }
 }
 
-Object.assign(globalThis, { auth, loginB, regB });
+async function forgotB() {
+  const e = gv('a_e').toLowerCase();
+  if (!e) return toast('Isi email Anda');
+  busy(true);
+  try {
+    await sendResetLink(e);
+    S.tab = 'masuk';
+    app();
+    toast('Jika email terdaftar, link reset sudah dikirim. Cek kotak masuk dan folder spam.');
+  } catch (err) {
+    busy(false);
+    toast(err.message);
+  }
+}
+
+async function resetB() {
+  const p = $('#a_p').value;
+  if (p.length < 6) return toast('Password minimal 6 karakter');
+  if (p !== $('#a_p2').value) return toast('Kedua password tidak sama');
+  busy(true);
+  try {
+    await setNewPassword(p);
+    toast('Password berhasil diubah');
+  } catch (err) {
+    busy(false);
+    toast(err.message);
+  }
+}
+
+Object.assign(globalThis, { auth, loginB, regB, forgotB, resetB });

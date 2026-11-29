@@ -1,5 +1,5 @@
 import { env } from '../core/config/env.js';
-import { supabase } from '../core/supabase.js';
+import { supabase, RECOVERY_LINK, LINK_ERROR } from '../core/supabase.js';
 import { resetData } from '../core/sync.js';
 import { enterSession } from '../features/auth/auth.service.js';
 import { initRouter } from './router.js';
@@ -17,8 +17,16 @@ export async function boot() {
   initRouter();
   try {
     const { data } = await supabase.auth.getSession();
-    if (data.session) await enterSession(data.session.user);
-    else app();
+    if (RECOVERY_LINK && data.session) {
+      // Dibuka dari link reset password: tampilkan form password baru, jangan langsung masuk.
+      S.tab = 'reset';
+      app();
+    } else if (data.session) await enterSession(data.session.user);
+    else {
+      if (LINK_ERROR) S.tab = 'lupa';
+      app();
+      if (LINK_ERROR) toast('Link tidak valid atau sudah kedaluwarsa. Minta link baru.');
+    }
   } catch (err) {
     app();
     toast('Gagal memuat data: ' + friendlyError(err));

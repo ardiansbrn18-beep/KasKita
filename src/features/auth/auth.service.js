@@ -33,6 +33,21 @@ export async function signUp(nama, email, password) {
   return true;
 }
 
+/** Kirim link reset password ke email. Selalu sukses di sisi UI agar email terdaftar tidak bisa ditebak. */
+export async function sendResetLink(email) {
+  const redirectTo = location.origin + location.pathname;
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+  if (error) throw new Error(friendlyError(error));
+}
+
+/** Dipanggil setelah user membuka link reset (sesi recovery sudah aktif). */
+export async function setNewPassword(password) {
+  const { data, error } = await supabase.auth.updateUser({ password });
+  if (error) throw new Error(friendlyError(error));
+  history.replaceState(null, '', location.pathname);
+  await enterSession(data.user);
+}
+
 export async function logout() {
   try {
     await flushNow();
