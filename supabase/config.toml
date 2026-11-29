@@ -1,0 +1,9 @@
+# Konfigurasi minimal Supabase CLI. Jalankan `npx supabase init` bila ingin file lengkap.
+project_id = "kaskita"
+
+[auth]
+enable_signup = true
+
+[auth.email]
+# Matikan konfirmasi email untuk development lokal. Nyalakan di produksi.
+enable_confirmations = false

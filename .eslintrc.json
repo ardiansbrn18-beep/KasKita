@@ -1,0 +1,14 @@
+{
+  "root": true,
+  "env": { "browser": true, "es2022": true, "node": true },
+  "parserOptions": { "ecmaVersion": "latest", "sourceType": "module" },
+  "extends": ["eslint:recommended"],
+  "rules": {
+    "no-undef": "off",
+    "no-unused-vars": "off",
+    "no-empty": "off",
+    "no-useless-escape": "off",
+    "no-cond-assign": "off"
+  },
+  "ignorePatterns": ["dist", "node_modules"]
+}

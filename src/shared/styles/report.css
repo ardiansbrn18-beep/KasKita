@@ -1,0 +1,120 @@
+.paper {
+  background: #fff;
+  color: #111827;
+  max-width: 830px;
+  margin: 0 auto;
+  padding: 34px 40px;
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.paper .kop {
+  text-align: center;
+  border-bottom: 3px double #0b5a54;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.paper .kop b {
+  display: block;
+  font-size: 19px;
+  letter-spacing: 0.3px;
+  color: #0e1b2c;
+}
+
+.paper .kop span {
+  display: block;
+  color: #475569;
+}
+
+.paper h4 {
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0b5a54;
+  margin: 20px 0 6px;
+  border-left: 4px solid #0f766e;
+  padding-left: 8px;
+}
+
+.paper table {
+  min-width: 0;
+  width: 100%;
+  font-size: 11.5px;
+  border-collapse: collapse;
+}
+
+.paper th {
+  background: #0f766e;
+  color: #fff;
+  padding: 6px 8px;
+  border: 1px solid #0b5a54;
+  font-size: 11px;
+}
+
+.paper td {
+  padding: 5px 8px;
+  border: 1px solid #d5dbe3;
+  color: #111827;
+}
+
+.paper tbody tr:nth-child(even) td {
+  background: #f5f8fa;
+}
+
+.paper tr:hover td {
+  background: inherit;
+}
+
+.paper tfoot td {
+  font-weight: 700;
+  background: #e3f1ef !important;
+  border-top: 2px solid #0f766e;
+}
+
+.paper .r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.paper .c {
+  text-align: center;
+}
+
+.paper .sum td:first-child {
+  width: 62%;
+}
+
+.paper .meta {
+  display: flex;
+  justify-content: space-between;
+  color: #475569;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.paper .sig {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.paper .sig div {
+  width: 44%;
+}
+
+.paper .sig i {
+  display: block;
+  height: 54px;
+}
+
+.paper .nt {
+  color: #475569;
+  font-size: 11px;
+  margin-top: 14px;
+}

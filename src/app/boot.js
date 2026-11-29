@@ -1,0 +1,35 @@
+import { env } from '../core/config/env.js';
+import { supabase } from '../core/supabase.js';
+import { resetData } from '../core/sync.js';
+import { enterSession } from '../features/auth/auth.service.js';
+import { initRouter } from './router.js';
+
+const ENV_ERROR = `<div style="max-width:520px;margin:12vh auto;padding:24px;font:14px/1.6 system-ui;color:#10182b">
+<h2 style="margin-bottom:8px">Konfigurasi Supabase belum diisi</h2>
+<p>Salin <code>.env.example</code> menjadi <code>.env.local</code>, isi <code>VITE_SUPABASE_URL</code> dan <code>VITE_SUPABASE_ANON_KEY</code>
+(Supabase Dashboard → Project Settings → API), lalu restart <code>npm run dev</code>.</p></div>`;
+
+export async function boot() {
+  if (!env.isConfigured) {
+    document.getElementById('root').innerHTML = ENV_ERROR;
+    return;
+  }
+  initRouter();
+  try {
+    const { data } = await supabase.auth.getSession();
+    if (data.session) await enterSession(data.session.user);
+    else app();
+  } catch (err) {
+    app();
+    toast('Gagal memuat data: ' + friendlyError(err));
+  }
+  // Sesi berakhir / logout dari tab lain. Callback ini sengaja sinkron (aturan supabase-js).
+  supabase.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_OUT' && S.role) {
+      resetData();
+      S.role = null;
+      S.user = null;
+      app();
+    }
+  });
+}

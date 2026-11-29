@@ -1,0 +1,31 @@
+{
+  "name": "kaskita",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KasKita - Sistem Informasi Kas Organisasi Mahasiswa",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src tests scripts --ext .js",
+    "format": "prettier --write \"src/**/*.{js,css}\" \"tests/**/*.js\" \"scripts/**/*.js\" index.html",
+    "test": "vitest run",
+    "test:e2e": "playwright test tests/e2e",
+    "db:push": "supabase db push",
+    "db:test": "supabase test db"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "xlsx-js-style": "^1.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.0",
+    "supabase": "^1.200.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": { "node": ">=18" }
+}

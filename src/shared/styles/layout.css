@@ -1,0 +1,116 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+aside {
+  width: 240px;
+  overflow: hidden;
+  background: var(--sd);
+  color: var(--sdt);
+  padding: 18px 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 0 8px 16px;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--pr);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+}
+
+aside nav button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  background: none;
+  border: 0;
+  color: var(--sdt);
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: left;
+  margin-bottom: 2px;
+  font-size: 14px;
+}
+
+aside nav button:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+aside nav button.on {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 var(--pr);
+}
+
+.usr {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 8px 0;
+  font-size: 13px;
+}
+
+.usr b {
+  color: #fff;
+  display: block;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 32px;
+  background: var(--cd);
+  border-bottom: 1px solid var(--bd);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.top h1 {
+  font-size: 18px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ham {
+  display: none;
+}
+
+.pg {
+  padding: 22px 32px 36px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}

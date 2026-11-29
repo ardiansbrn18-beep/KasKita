@@ -1,0 +1,1 @@
+-- Data contoh dibuat dari aplikasi: centang "Isi dengan data contoh" saat membuat organisasi.
