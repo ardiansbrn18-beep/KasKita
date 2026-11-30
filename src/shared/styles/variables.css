@@ -19,25 +19,6 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #0a121c;
-    --cd: #111c2a;
-    --tx: #e6edf5;
-    --mu: #8fa0b3;
-    --bd: #22324a;
-    --hv: #182638;
-    --pr: #2dd4bf;
-    --pr2: #5eead4;
-    --prs: #12332f;
-    --in: #4ade80;
-    --out: #f87171;
-    --wa: #fbbf24;
-    --sd: #060c14;
-  }
-}
-
 :root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #0a121c;

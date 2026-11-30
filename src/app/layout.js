@@ -139,7 +139,7 @@ function sq(v) {
 
 function theme() {
   const h = document.documentElement,
-    d = h.dataset.theme === 'dark' || (!h.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
+    d = h.dataset.theme === 'dark';
   h.classList.add('tt');
   setTimeout(() => h.classList.remove('tt'), 400);
   h.dataset.theme = d ? 'light' : 'dark';
