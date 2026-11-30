@@ -23,7 +23,7 @@ const ROWS = [
   ['Iuran Rizky Pratama', '+ Rp 50.000', 'in'],
 ];
 
-const LEFT = `<aside class="lg-left">
+const LEFT = `<div class="lg-left">
 <div class="lg-brand"><span class="lg-logo">K</span>KasKita</div>
 <div class="lg-copy">
   <h2>Kas organisasi yang rapi dan mudah dipantau.</h2>
@@ -35,9 +35,9 @@ const LEFT = `<aside class="lg-left">
   <div class="lg-bal"><small>Rp</small>12.450.000</div>
   <ul class="lg-rows">${ROWS.map(([n, v, k]) => `<li><span>${n}</span><b class="${k}">${v}</b></li>`).join('')}</ul>
 </div>
-</aside>`;
+</div>`;
 
-const RIGHT = (view) => `<main class="lg-right"><div class="lg-card" data-view="${view}">
+const RIGHT = (view) => `<div class="lg-right"><div class="lg-card" data-view="${view}">
 <div class="lg-seg" role="tablist" aria-label="Jenis akun"><i class="lg-pill"></i>
   <button type="button" role="tab" class="t-b" onclick="lgView('masuk')">Bendahara</button>
   <button type="button" role="tab" class="t-a" onclick="lgView('ang')">Anggota</button>
@@ -103,7 +103,7 @@ const RIGHT = (view) => `<main class="lg-right"><div class="lg-card" data-view="
 </section>
 </div>
 <p class="lg-copy-r">© 2026 KasKita</p>
-</div></main>`;
+</div></div>`;
 
 function auth() {
   const view = ['masuk', 'daftar', 'ang', 'lupa', 'reset'].includes(S.tab) ? S.tab : 'masuk';
