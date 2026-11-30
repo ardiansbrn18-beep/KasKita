@@ -11,7 +11,7 @@ const input = (id, label, type = 'text', attrs = '') =>
 const pass = (id, label, auto, ph = '') =>
   `<div class="lg-f"><label for="${id}">${label}</label><div class="lg-pw"><input id="${id}" type="password" autocomplete="${auto}" placeholder="${ph}"><button type="button" class="lg-eye" onclick="lgEye(this)" aria-label="Tampilkan password">${EYE}</button></div></div>`;
 
-const LEFT = `<aside class="lg-left"><i class="lg-orb a"></i><i class="lg-orb b"></i><i class="lg-orb c"></i><i class="lg-dots"></i>
+const LEFT = `<div class="lg-left"><i class="lg-orb a"></i><i class="lg-orb b"></i><i class="lg-orb c"></i><i class="lg-dots"></i>
 <div class="lg-brand"><span class="lg-logo">K</span>KasKita</div>
 <div class="lg-copy"><h2>Kas organisasi, tercatat <em>jernih.</em></h2><p>Bendahara mencatat, anggota memantau. Setiap rupiah punya riwayat dan bisa diperiksa kapan saja.</p></div>
 <div class="lg-stage" aria-hidden="true">
@@ -21,10 +21,11 @@ const LEFT = `<aside class="lg-left"><i class="lg-orb a"></i><i class="lg-orb b"
   </div>
   <div class="lg-chip"><i>✓</i>Iuran bulan ini lunas</div>
 </div>
-<div class="lg-foot">© 2026 KasKita</div></aside>`;
+<div class="lg-foot">© 2026 KasKita</div></div>`;
 
-const RIGHT = (view) => `<main class="lg-right"><div class="lg-card" data-view="${view}">
-<div class="lg-seg"><i class="lg-pill"></i><button type="button" onclick="lgView('masuk')">Bendahara</button><button type="button" onclick="lgView('ang')">Anggota</button></div>
+const RIGHT = (view) => `<div class="lg-right"><div class="lg-card" data-view="${view}">
+<div class="lg-segw"><div class="lg-segi"><div class="lg-seg"><i class="lg-pill"></i><button type="button" onclick="lgView('masuk')">Bendahara</button><button type="button" onclick="lgView('ang')">Anggota</button></div></div></div>
+<div class="lg-stack">
 
 <section class="lg-panel p-masuk">
   <h1>Selamat datang kembali</h1>
@@ -80,7 +81,8 @@ const RIGHT = (view) => `<main class="lg-right"><div class="lg-card" data-view="
     <button class="lg-btn" type="submit">Simpan password baru</button>
   </form>
 </section>
-</div></main>`;
+</div>
+</div></div>`;
 
 function countUp() {
   const el = document.querySelector('[data-count]');
@@ -99,7 +101,7 @@ function countUp() {
 
 function auth() {
   const view = ['masuk', 'ang', 'lupa', 'reset'].includes(S.tab) ? S.tab : 'masuk';
-  $('#root').innerHTML = `<div class="lg">${LEFT}${RIGHT(view)}</div>`;
+  $('#root').innerHTML = `<div class="lgn">${LEFT}${RIGHT(view)}</div>`;
   countUp();
 }
 
@@ -113,7 +115,9 @@ const busy = (on) =>
 
 function lgView(v) {
   S.tab = v;
-  if (card()) card().dataset.view = v;
+  if (!card() || card().dataset.view === v) return;
+  if (v !== 'masuk' && $('#lg_acc')?.classList.contains('open')) lgReg(false);
+  card().dataset.view = v;
 }
 
 function lgReg(force) {
@@ -121,7 +125,7 @@ function lgReg(force) {
   const open = typeof force === 'boolean' ? force : !acc.classList.contains('open');
   acc.classList.toggle('open', open);
   $('#lg_regbtn').setAttribute('aria-expanded', String(open));
-  if (open) setTimeout(() => $('#lg_regbtn').scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  if (open) setTimeout(() => acc.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 480);
 }
 
 function lgEye(btn) {
