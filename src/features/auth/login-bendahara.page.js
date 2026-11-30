@@ -75,7 +75,7 @@ const RIGHT = (view) => `<div class="lg-right"><div class="lg-card" data-view="$
   <p class="lg-sub">Pantau kas dan status iuran Anda secara transparan.</p>
   <form onsubmit="loginM();return false" novalidate>
     ${input('m_k', 'Kode organisasi', 'text', 'autocomplete=\"off\" autocapitalize=\"characters\" placeholder=\"Contoh: AB12CD\"')}
-    ${input('m_i', 'NIM', 'text', 'autocomplete=\"off\" inputmode=\"numeric\"')}
+    ${input('m_i', 'NIM', 'text', 'autocomplete=\"off\"')}
     ${input('m_n', 'Nama lengkap', 'text', 'autocomplete=\"name\" placeholder=\"Sesuai daftar anggota\"')}
     <button class="lg-btn" type="submit">Masuk sebagai Anggota</button>
   </form>
