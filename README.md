@@ -23,6 +23,6 @@ Commit `package-lock.json` setelah `npm install` agar CI (`npm ci`) berjalan.
 
 **Fase 1 (selesai):** semua fitur prototipe berjalan di atas Supabase, login Bendahara (email + password) lewat Supabase Auth, data per-organisasi dilindungi RLS.
 
-**Fase 2 (belum dikerjakan):** login Anggota tanpa password, reset password Bendahara, tes RLS lanjutan. Lihat `docs/SECURITY.md`.
+**Fase 2:** login Anggota tanpa password (kode organisasi + NIM + nama, baca-saja, migrasi `0005_member_login.sql`) dan reset password Bendahara sudah selesai. Belum: tes RLS lanjutan. Lihat `docs/SECURITY.md`.
 
 Dokumentasi: `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/SECURITY.md`, `docs/CHANGELOG.md`.

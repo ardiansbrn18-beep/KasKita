@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — Fase 2
+- Login Anggota tanpa password (RPC `member_login`, baca-saja, tanpa nomor HP, anti brute-force 5x/15 menit).
+- Migrasi 0005 + tes pgTAP `member_login.test.sql`.
+
 ## 0.1.0 — Fase 1
 - Port prototipe satu-file menjadi proyek Vite modular.
 - Database Supabase (4 migrasi) + RLS per pemilik organisasi.

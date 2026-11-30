@@ -1,4 +1,5 @@
 import { signIn, signUp, sendResetLink, setNewPassword } from './auth.service.js';
+import { memberSignIn } from './member.service.js';
 
 const EYE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -72,14 +73,13 @@ const RIGHT = (view) => `<div class="lg-right"><div class="lg-card" data-view="$
 <section class="lg-panel p-ang">
   <h1>Masuk sebagai Anggota</h1>
   <p class="lg-sub">Pantau kas dan status iuran Anda secara transparan.</p>
-  <span class="lg-badge">Segera hadir</span>
-  <form onsubmit="return false">
-    ${input('m_n', 'Nama lengkap', 'text', 'disabled')}
-    ${input('m_i', 'NIM', 'text', 'disabled')}
-    ${input('m_k', 'Kode organisasi', 'text', 'disabled')}
-    <button class="lg-btn" type="button" disabled>Masuk sebagai Anggota</button>
+  <form onsubmit="loginM();return false" novalidate>
+    ${input('m_k', 'Kode organisasi', 'text', 'autocomplete=\"off\" autocapitalize=\"characters\" placeholder=\"Contoh: AB12CD\"')}
+    ${input('m_i', 'NIM', 'text', 'autocomplete=\"off\" inputmode=\"numeric\"')}
+    ${input('m_n', 'Nama lengkap', 'text', 'autocomplete=\"name\" placeholder=\"Sesuai daftar anggota\"')}
+    <button class="lg-btn" type="submit">Masuk sebagai Anggota</button>
   </form>
-  <p class="lg-note">Sementara ini, minta Bendahara menampilkan laporan transparansi.</p>
+  <p class="lg-note">Tanpa password. Minta kode organisasi ke Bendahara. Akses hanya untuk melihat.</p>
 </section>
 
 <section class="lg-panel p-lupa">
@@ -113,12 +113,11 @@ function auth() {
 const card = () => document.querySelector('.lg-card');
 const busy = (on) =>
   document.querySelectorAll('.lg-btn').forEach((b) => {
-    if (b.closest('.p-ang')) return;
     b.disabled = on;
     b.classList.toggle('load', on);
   });
 
-const FIRST_FIELD = { masuk: 'l_e', daftar: 'r_n', lupa: 'f_e', reset: 'n_p' };
+const FIRST_FIELD = { masuk: 'l_e', daftar: 'r_n', ang: 'm_k', lupa: 'f_e', reset: 'n_p' };
 
 /** Pindah tampilan di tempat yang sama: masuk, daftar, ang, lupa, atau reset. */
 function lgView(v, focus = true) {
@@ -142,6 +141,20 @@ async function loginB() {
   busy(true);
   try {
     await signIn(e, p);
+  } catch (err) {
+    busy(false);
+    toast(err.message);
+  }
+}
+
+async function loginM() {
+  const k = gv('m_k').toUpperCase();
+  const i = gv('m_i');
+  const n = gv('m_n');
+  if (!k || !i || !n) return toast('Isi kode organisasi, NIM, dan nama lengkap');
+  busy(true);
+  try {
+    await memberSignIn(k, i, n);
   } catch (err) {
     busy(false);
     toast(err.message);
@@ -204,4 +217,4 @@ async function resetB() {
   }
 }
 
-Object.assign(globalThis, { auth, lgView, lgEye, loginB, regB, forgotB, resetB });
+Object.assign(globalThis, { auth, lgView, lgEye, loginB, loginM, regB, forgotB, resetB });
