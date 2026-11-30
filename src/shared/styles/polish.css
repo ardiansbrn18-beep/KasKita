@@ -51,18 +51,6 @@ td {
     --sd: #0b1220;
     --sdt: #98a2b3;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
-      --bg: #0b1018;
-      --cd: #121925;
-      --tx: #e7ecf3;
-      --mu: #8b97a8;
-      --bd: #1f2937;
-      --hv: #182130;
-      --prs: #12332f;
-      --sd: #070b12;
-    }
-  }
   :root[data-theme='dark'] {
     --bg: #0b1018;
     --cd: #121925;

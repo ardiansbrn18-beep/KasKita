@@ -143,6 +143,9 @@ function theme() {
   h.classList.add('tt');
   setTimeout(() => h.classList.remove('tt'), 400);
   h.dataset.theme = d ? 'light' : 'dark';
+  try {
+    localStorage.setItem('kk_theme', h.dataset.theme);
+  } catch (e) {}
 }
 
 Object.assign(globalThis, { NAV, TT, app, nowS, go, sq, theme });

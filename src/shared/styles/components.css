@@ -24,12 +24,6 @@ html[data-theme='dark'] .btn.p {
   color: #04201d;
 }
 
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme='light']) .btn.p {
-    color: #04201d;
-  }
-}
-
 .btn.s {
   padding: 4px 9px;
   font-size: 12.5px;
@@ -154,12 +148,6 @@ tr:hover td {
 
 html[data-theme='dark'] .tag.o {
   background: #3a1717;
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme='light']) .tag.o {
-    background: #3a1717;
-  }
 }
 
 .bar {
