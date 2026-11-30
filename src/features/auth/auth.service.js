@@ -24,13 +24,18 @@ export async function signIn(email, password) {
   await enterSession(data.user);
 }
 
-/** Mengembalikan true bila langsung login, false bila perlu konfirmasi email dulu. */
+/**
+ * Daftar akun baru TANPA masuk otomatis ke aplikasi: user wajib login manual sesudahnya.
+ * Mengembalikan true bila akun langsung aktif (konfirmasi email mati), false bila perlu konfirmasi email.
+ */
 export async function signUp(nama, email, password) {
   const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { nama } } });
   if (error) throw new Error(friendlyError(error));
-  if (!data.session) return false;
-  await enterSession(data.user);
-  return true;
+  if (data.session) {
+    await supabase.auth.signOut();
+    return true;
+  }
+  return false;
 }
 
 /** Kirim link reset password ke email. Selalu sukses di sisi UI agar email terdaftar tidak bisa ditebak. */

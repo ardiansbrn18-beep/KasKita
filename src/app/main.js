@@ -7,6 +7,7 @@ import '../shared/styles/responsive.css';
 import '../shared/styles/polish.css';
 import '../shared/styles/report.css';
 import '../shared/styles/print.css';
+import '../shared/styles/login.css';
 
 // core
 import '../core/config/constants.js';
