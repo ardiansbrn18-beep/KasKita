@@ -95,13 +95,13 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #ffffff, #dbe6fa);
-  color: var(--lg-navy-2);
-  font-size: 17px;
-  font-weight: 800;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #14b8a6, #0f766e);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
 }
 

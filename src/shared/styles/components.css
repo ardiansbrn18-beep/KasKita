@@ -87,15 +87,6 @@ a.btn {
   letter-spacing: -0.3px;
 }
 
-.kpi.main {
-  border-color: var(--pr);
-  box-shadow: inset 4px 0 var(--pr);
-}
-
-.kpi.main .v {
-  color: var(--pr2);
-}
-
 .in {
   color: var(--in);
 }
