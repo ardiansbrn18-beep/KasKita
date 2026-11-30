@@ -2,29 +2,46 @@ import { signIn, signUp, sendResetLink, setNewPassword } from './auth.service.js
 
 const EYE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-const CHEV =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
-
 const input = (id, label, type = 'text', attrs = '') =>
   `<div class="lg-f"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${attrs}></div>`;
 
 const pass = (id, label, auto, ph = '') =>
   `<div class="lg-f"><label for="${id}">${label}</label><div class="lg-pw"><input id="${id}" type="password" autocomplete="${auto}" placeholder="${ph}"><button type="button" class="lg-eye" onclick="lgEye(this)" aria-label="Tampilkan password">${EYE}</button></div></div>`;
 
-const LEFT = `<div class="lg-left"><i class="lg-orb a"></i><i class="lg-orb b"></i><i class="lg-orb c"></i><i class="lg-dots"></i>
-<div class="lg-brand"><span class="lg-logo">K</span>KasKita</div>
-<div class="lg-copy"><h2>Kas organisasi, tercatat <em>jernih.</em></h2><p>Bendahara mencatat, anggota memantau. Setiap rupiah punya riwayat dan bisa diperiksa kapan saja.</p></div>
-<div class="lg-stage" aria-hidden="true">
-  <div class="lg-demo"><div class="lg-demo-top"><span>Saldo kas</span><em>Contoh tampilan</em></div>
-    <div class="lg-bal"><small>Rp</small><span data-count="12450000">0</span></div>
-    <svg class="lg-spark" viewBox="0 0 240 64"><defs><linearGradient id="lgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".35"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0 52C30 48 40 30 70 34S120 50 150 28 210 14 240 8V64H0Z" fill="url(#lgf)"/><path class="line" pathLength="1" d="M0 52C30 48 40 30 70 34S120 50 150 28 210 14 240 8"/></svg>
-  </div>
-  <div class="lg-chip"><i>✓</i>Iuran bulan ini lunas</div>
-</div>
-<div class="lg-foot">© 2026 KasKita</div></div>`;
+const CHECK =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
-const RIGHT = (view) => `<div class="lg-right"><div class="lg-card" data-view="${view}">
-<div class="lg-segw"><div class="lg-segi"><div class="lg-seg"><i class="lg-pill"></i><button type="button" onclick="lgView('masuk')">Bendahara</button><button type="button" onclick="lgView('ang')">Anggota</button></div></div></div>
+const POINTS = [
+  ['Catat kas masuk dan keluar', 'Lengkap dengan kwitansi yang siap dicetak.'],
+  ['Pantau iuran anggota', 'Lihat siapa yang sudah bayar, kirim pengingat lewat WhatsApp.'],
+  ['Laporan yang bisa diperiksa', 'Ekspor ke Excel, dan setiap perubahan tercatat di riwayat.'],
+];
+
+const ROWS = [
+  ['Iuran bulan November', '+ Rp 850.000', 'in'],
+  ['Konsumsi rapat pengurus', '− Rp 180.000', 'out'],
+  ['Iuran Rizky Pratama', '+ Rp 50.000', 'in'],
+];
+
+const LEFT = `<aside class="lg-left">
+<div class="lg-brand"><span class="lg-logo">K</span>KasKita</div>
+<div class="lg-copy">
+  <h2>Kas organisasi yang rapi dan mudah dipantau.</h2>
+  <p>Bendahara mencatat, anggota memantau. Setiap rupiah punya riwayat dan bisa diperiksa kapan saja.</p>
+  <ul class="lg-points">${POINTS.map(([t, d]) => `<li><i>${CHECK}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ul>
+</div>
+<div class="lg-demo" aria-hidden="true">
+  <div class="lg-demo-top"><span>Saldo kas</span><em>Contoh tampilan</em></div>
+  <div class="lg-bal"><small>Rp</small>12.450.000</div>
+  <ul class="lg-rows">${ROWS.map(([n, v, k]) => `<li><span>${n}</span><b class="${k}">${v}</b></li>`).join('')}</ul>
+</div>
+</aside>`;
+
+const RIGHT = (view) => `<main class="lg-right"><div class="lg-card" data-view="${view}">
+<div class="lg-seg" role="tablist" aria-label="Jenis akun"><i class="lg-pill"></i>
+  <button type="button" role="tab" class="t-b" onclick="lgView('masuk')">Bendahara</button>
+  <button type="button" role="tab" class="t-a" onclick="lgView('ang')">Anggota</button>
+</div>
 <div class="lg-stack">
 
 <section class="lg-panel p-masuk">
@@ -36,17 +53,20 @@ const RIGHT = (view) => `<div class="lg-right"><div class="lg-card" data-view="$
     <div class="lg-row"><button type="button" class="lg-link" onclick="lgView('lupa')">Lupa password?</button></div>
     <button class="lg-btn" type="submit">Masuk sebagai Bendahara</button>
   </form>
-  <div class="lg-or">Belum punya akun?</div>
-  <button type="button" class="lg-ghost" id="lg_regbtn" aria-expanded="false" onclick="lgReg()">Daftar sebagai Bendahara${CHEV}</button>
-  <div class="lg-acc" id="lg_acc"><div class="lg-acc-in">
-    <form onsubmit="regB();return false" novalidate>
-      ${input('r_n', 'Nama lengkap', 'text', 'autocomplete="name" placeholder="Nama Anda"')}
-      ${input('r_e', 'Email', 'email', 'autocomplete="email" placeholder="nama@email.com"')}
-      ${pass('r_p', 'Password (minimal 6 karakter)', 'new-password')}
-      <button class="lg-btn" type="submit">Buat akun</button>
-      <p class="lg-note">Setelah mendaftar, Anda perlu masuk dulu dengan akun yang baru dibuat.</p>
-    </form>
-  </div></div>
+  <p class="lg-switch">Belum punya akun? <button type="button" class="lg-link" onclick="lgView('daftar')">Daftar sebagai Bendahara</button></p>
+</section>
+
+<section class="lg-panel p-daftar">
+  <h1>Buat akun Bendahara</h1>
+  <p class="lg-sub">Daftar sekali, lalu kelola kas organisasi Anda.</p>
+  <form onsubmit="regB();return false" novalidate>
+    ${input('r_n', 'Nama lengkap', 'text', 'autocomplete="name" placeholder="Nama Anda"')}
+    ${input('r_e', 'Email', 'email', 'autocomplete="email" placeholder="nama@email.com"')}
+    ${pass('r_p', 'Password (minimal 6 karakter)', 'new-password')}
+    <button class="lg-btn" type="submit">Buat akun</button>
+  </form>
+  <p class="lg-note">Setelah mendaftar, Anda perlu masuk dulu dengan akun yang baru dibuat.</p>
+  <p class="lg-switch">Sudah punya akun? <button type="button" class="lg-link" onclick="lgView('masuk')">Masuk</button></p>
 </section>
 
 <section class="lg-panel p-ang">
@@ -82,27 +102,12 @@ const RIGHT = (view) => `<div class="lg-right"><div class="lg-card" data-view="$
   </form>
 </section>
 </div>
-</div></div>`;
-
-function countUp() {
-  const el = document.querySelector('[data-count]');
-  if (!el) return;
-  const to = +el.dataset.count;
-  const fmt = (n) => n.toLocaleString('id-ID');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void (el.textContent = fmt(to));
-  const t0 = performance.now();
-  const step = (t) => {
-    const k = Math.min(1, (t - t0) / 1500);
-    el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3))));
-    if (k < 1 && el.isConnected) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
+<p class="lg-copy-r">© 2026 KasKita</p>
+</div></main>`;
 
 function auth() {
-  const view = ['masuk', 'ang', 'lupa', 'reset'].includes(S.tab) ? S.tab : 'masuk';
+  const view = ['masuk', 'daftar', 'ang', 'lupa', 'reset'].includes(S.tab) ? S.tab : 'masuk';
   $('#root').innerHTML = `<div class="lgn">${LEFT}${RIGHT(view)}</div>`;
-  countUp();
 }
 
 const card = () => document.querySelector('.lg-card');
@@ -113,19 +118,16 @@ const busy = (on) =>
     b.classList.toggle('load', on);
   });
 
-function lgView(v) {
-  S.tab = v;
-  if (!card() || card().dataset.view === v) return;
-  if (v !== 'masuk' && $('#lg_acc')?.classList.contains('open')) lgReg(false);
-  card().dataset.view = v;
-}
+const FIRST_FIELD = { masuk: 'l_e', daftar: 'r_n', lupa: 'f_e', reset: 'n_p' };
 
-function lgReg(force) {
-  const acc = $('#lg_acc');
-  const open = typeof force === 'boolean' ? force : !acc.classList.contains('open');
-  acc.classList.toggle('open', open);
-  $('#lg_regbtn').setAttribute('aria-expanded', String(open));
-  if (open) setTimeout(() => acc.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 480);
+/** Pindah tampilan di tempat yang sama: masuk, daftar, ang, lupa, atau reset. */
+function lgView(v, focus = true) {
+  S.tab = v;
+  const c = card();
+  if (!c || c.dataset.view === v) return;
+  c.dataset.view = v;
+  const first = FIRST_FIELD[v];
+  if (focus && first) setTimeout(() => $('#' + first)?.focus({ preventScroll: true }), 60);
 }
 
 function lgEye(btn) {
@@ -156,10 +158,12 @@ async function regB() {
     const langsungAktif = await signUp(n, e, p);
     busy(false);
     $('#r_p').value = '';
-    lgReg(false);
+    $('#r_n').value = '';
+    $('#r_e').value = '';
+    lgView('masuk', false);
     $('#l_e').value = e;
     $('#l_p').value = '';
-    $('#l_p').focus();
+    setTimeout(() => $('#l_p')?.focus({ preventScroll: true }), 60);
     toast(
       langsungAktif
         ? 'Akun berhasil dibuat. Silakan masuk dengan akun Anda.'
@@ -200,4 +204,4 @@ async function resetB() {
   }
 }
 
-Object.assign(globalThis, { auth, lgView, lgReg, lgEye, loginB, regB, forgotB, resetB });
+Object.assign(globalThis, { auth, lgView, lgEye, loginB, regB, forgotB, resetB });
