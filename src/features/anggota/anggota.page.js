@@ -7,7 +7,7 @@
  */
 V.anggota = () => {
   $('#pg').innerHTML =
-    `${isB() ? `<div class="card" style="margin-bottom:14px">Kode organisasi: <b style="font-size:18px;letter-spacing:2px">${esc(org().kode)}</b><div class="mu">Bagikan ke anggota. Mereka masuk dengan kode, nama, dan NIM sesuai daftar di bawah.</div></div>` : ''}<div class="bar"><input id="sq" placeholder="Cari nama atau NIM" value="${esc(S.sq || '')}" oninput="sq(this.value)">${isB() ? '<button class="btn" onclick="im()">Impor daftar</button><button class="btn p" onclick="fM()">Tambah anggota</button>' : ''}</div><div class="card"><div class="tw"><table><thead><tr><th>Nama</th><th>NIM</th><th>Jabatan</th>${isB() ? '<th>No. HP</th><th></th>' : ''}</tr></thead><tbody>${
+    `${isB() ? `<div class="card" style="margin-bottom:14px">Kode organisasi: <b style="font-size:18px;letter-spacing:2px">${esc(org().kode)}</b><div class="mu">Bagikan ke anggota. Mereka masuk dengan kode dan NIM sesuai daftar di bawah.</div></div>` : ''}<div class="bar"><input id="sq" placeholder="Cari nama atau NIM" value="${esc(S.sq || '')}" oninput="sq(this.value)">${isB() ? '<button class="btn" onclick="im()">Impor daftar</button><button class="btn p" onclick="fM()">Tambah anggota</button>' : ''}</div><div class="card"><div class="tw"><table><thead><tr><th>Nama</th><th>NIM</th><th>Jabatan</th>${isB() ? '<th>No. HP</th><th></th>' : ''}</tr></thead><tbody>${
       fl(S.mem)
         .map(
           (m) =>

@@ -11,13 +11,13 @@ values ('30000000-0000-0000-0000-000000000003', 'm1', 'Budi Santoso', '2401', '{
 
 set local role anon;
 
-select is((public.member_login('cccccc', '2401', 'budi  santoso') ->> 'me'), 'm1', 'login berhasil (kode/nama tidak peka huruf besar)');
-select ok(not ((public.member_login('CCCCCC', '2401', 'Budi Santoso') -> 'mem' -> 0) ? 'hp'), 'nomor HP tidak ikut terkirim');
-select is(public.member_login('CCCCCC', '2401', 'Salah Nama') ->> 'error', 'TIDAK_COCOK', 'nama salah ditolak');
-select is(public.member_login('ZZZZZZ', '2401', 'Budi Santoso') ->> 'error', 'TIDAK_COCOK', 'kode salah ditolak');
-do $$ begin for i in 1..4 loop perform public.member_login('CCCCCC', '2401', 'Salah Nama'); end loop; end $$;
-select is(public.member_login('CCCCCC', '2401', 'Salah Nama') ->> 'error', 'TERLALU_BANYAK', 'diblokir setelah 5x gagal');
-select is(public.member_login('CCCCCC', '2401', 'Budi Santoso') ->> 'error', 'TERLALU_BANYAK', 'data benar pun ditahan saat diblokir');
+select is((public.member_login('cccccc', ' 2401 ') ->> 'me'), 'm1', 'login berhasil (kode tidak peka huruf besar, spasi NIM diabaikan)');
+select ok(not ((public.member_login('CCCCCC', '2401') -> 'mem' -> 0) ? 'hp'), 'nomor HP tidak ikut terkirim');
+select is(public.member_login('CCCCCC', '9999') ->> 'error', 'TIDAK_COCOK', 'NIM salah ditolak');
+select is(public.member_login('ZZZZZZ', '2401') ->> 'error', 'TIDAK_COCOK', 'kode salah ditolak');
+do $$ begin for i in 1..4 loop perform public.member_login('CCCCCC', '9999'); end loop; end $$;
+select is(public.member_login('CCCCCC', '9999') ->> 'error', 'TERLALU_BANYAK', 'diblokir setelah 5x gagal');
+select is(public.member_login('CCCCCC', '2401') ->> 'error', 'TERLALU_BANYAK', 'data benar pun ditahan saat diblokir');
 select throws_ok($$ select * from public.member_login_attempt $$, '42501', null, 'tabel percobaan tertutup untuk anon');
 
 select * from finish();

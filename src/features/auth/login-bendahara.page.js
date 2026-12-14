@@ -76,7 +76,6 @@ const RIGHT = (view) => `<div class="lg-right"><div class="lg-card" data-view="$
   <form onsubmit="loginM();return false" novalidate>
     ${input('m_k', 'Kode organisasi', 'text', 'autocomplete=\"off\" autocapitalize=\"characters\" placeholder=\"Contoh: AB12CD\"')}
     ${input('m_i', 'NIM', 'text', 'autocomplete=\"off\"')}
-    ${input('m_n', 'Nama lengkap', 'text', 'autocomplete=\"name\" placeholder=\"Sesuai daftar anggota\"')}
     <button class="lg-btn" type="submit">Masuk sebagai Anggota</button>
   </form>
   <p class="lg-note">Tanpa password. Minta kode organisasi ke Bendahara. Akses hanya untuk melihat.</p>
@@ -150,11 +149,10 @@ async function loginB() {
 async function loginM() {
   const k = gv('m_k').toUpperCase();
   const i = gv('m_i');
-  const n = gv('m_n');
-  if (!k || !i || !n) return toast('Isi kode organisasi, NIM, dan nama lengkap');
+  if (!k || !i) return toast('Isi kode organisasi dan NIM');
   busy(true);
   try {
-    await memberSignIn(k, i, n);
+    await memberSignIn(k, i);
   } catch (err) {
     busy(false);
     toast(err.message);

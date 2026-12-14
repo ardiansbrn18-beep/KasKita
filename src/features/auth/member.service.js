@@ -4,14 +4,14 @@ import { friendlyError } from '../../core/errors.js';
 import { viewFromHash } from '../../app/router.js';
 
 const PESAN = {
-  DATA_KOSONG: 'Isi kode organisasi, NIM, dan nama lengkap',
-  TIDAK_COCOK: 'Data tidak cocok. Periksa kode organisasi, NIM, dan nama sesuai daftar anggota.',
+  DATA_KOSONG: 'Isi kode organisasi dan NIM',
+  TIDAK_COCOK: 'Data tidak cocok. Periksa kode organisasi dan NIM sesuai daftar anggota.',
   TERLALU_BANYAK: 'Terlalu banyak percobaan gagal. Coba lagi 15 menit lagi.',
 };
 
 /** Masuk sebagai Anggota (baca-saja): data dimuat ke memori, tanpa sesi & tanpa password. */
-export async function memberSignIn(kode, nim, nama) {
-  const { data, error } = await supabase.rpc('member_login', { p_kode: kode, p_nim: nim, p_nama: nama });
+export async function memberSignIn(kode, nim) {
+  const { data, error } = await supabase.rpc('member_login', { p_kode: kode, p_nim: nim });
   if (error) {
     const key = Object.keys(PESAN).find((k) => (error.message || '').includes(k));
     throw new Error(key ? PESAN[key] : friendlyError(error));
