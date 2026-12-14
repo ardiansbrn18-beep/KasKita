@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- Perbaikan: batas percobaan login Anggota kini tersimpan (migrasi 0006).
+- NIM anggota lain disembunyikan dari akun Anggota.
+
 ## 0.2.0 — Fase 2
 - Login Anggota tanpa password (RPC `member_login`, baca-saja, tanpa nomor HP, anti brute-force 5x/15 menit).
 - Migrasi 0005 + tes pgTAP `member_login.test.sql`.

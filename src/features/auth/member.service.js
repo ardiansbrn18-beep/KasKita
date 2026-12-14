@@ -16,6 +16,7 @@ export async function memberSignIn(kode, nim, nama) {
     const key = Object.keys(PESAN).find((k) => (error.message || '').includes(k));
     throw new Error(key ? PESAN[key] : friendlyError(error));
   }
+  if (data.error) throw new Error(PESAN[data.error] || data.error);
   resetData();
   S.set = Object.assign(S.set, data.pengaturan);
   const k = data.kategori;
